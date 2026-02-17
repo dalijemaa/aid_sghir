@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌙 بطاقة عيد الفطر VIP مع الابتهالات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700&display=swap');
+
+body {
+  margin:0; padding:0;
+  font-family:'Cairo',sans-serif;
+  overflow:hidden;
+  background: radial-gradient(ellipse at center, #0b1a2b 0%, #1c3b55 100%);
+}
+
+/* البطاقة */
+#card {
+  position: relative;
+  width: 520px;
+  margin: 60px auto;
+  padding: 100px 30px 60px 30px;
+  border-radius: 25px;
+  background: rgba(0,0,0,0.5);
+  box-shadow: 0 0 80px rgba(255,215,0,0.6);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  color: white;
+  border: 2px solid gold;
+  overflow: hidden;
+}
+
+/* نص التهنئة */
+h1 {
+  font-size:40px;
+  color: gold;
+  text-shadow: 0 0 10px #ffd700, 0 0 20px #f39c12, 0 0 30px #fff;
+  animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+  0% { text-shadow: 0 0 5px #ffd700,0 0 10px #f39c12; }
+  50% { text-shadow: 0 0 15px #fff,0 0 25px #ffd700,0 0 35px #f39c12; }
+  100% { text-shadow: 0 0 5px #ffd700,0 0 10px #f39c12; }
+}
+
+#sender {
+  margin-top:20px;
+  font-size:24px;
+  color: #ffeaa7;
+  text-shadow: 0 0 10px #f39c12;
+}
+
+#message {
+  margin-top:20px;
+  font-size:22px;
+  line-height:1.8;
+  color:#ffd700;
+  text-shadow: 0 0 10px #fff, 0 0 20px #ffd700;
+}
+
+/* الفانوس الثلاثي الأبعاد */
+#lantern {
+  position: absolute;
+  top:-80px;
+  right:50%;
+  transform:translateX(50%);
+  width:120px;
+  height:250px;
+  animation: swing 3s infinite alternate ease-in-out;
+}
+@keyframes swing {
+  0%{transform:translateX(50%) rotate(-6deg);}
+  50%{transform:translateX(50%) rotate(6deg);}
+  100%{transform:translateX(50%) rotate(-6deg);}
+}
+
+/* فوانيس صغيرة ونجوم */
+canvas{
+  position:fixed; top:0; left:0; z-index:-1;
+}
+</style>
+</head>
+<body>
+
+<canvas id="lanterns"></canvas>
+
+<div id="card">
+  <!-- فانوس ثلاثي الأبعاد SVG -->
+  <svg id="lantern" viewBox="0 0 120 250">
+    <ellipse cx="60" cy="30" rx="40" ry="15" fill="gold" filter="url(#glow)"/>
+    <rect x="35" y="45" width="50" height="140" rx="10" ry="10" fill="url(#bodyGradient)" stroke="gold" stroke-width="2"/>
+    <rect x="40" y="50" width="40" height="130" rx="8" ry="8" fill="yellow" opacity="0.3">
+      <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="60" cy="190" r="12" fill="gold" filter="url(#glow)"/>
+    <defs>
+      <radialGradient id="bodyGradient" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(255,255,180,0.8)"/>
+        <stop offset="100%" stop-color="rgba(255,215,0,0.2)"/>
+      </radialGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="4" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <h1>🌙 عيد فطر مبارك 🎉</h1>
+  <h3 id="sender">من: محمد علي جماعة</h3>
+  <p id="message">
+    تقبل الله منا ومنكم صالح الأعمال<br>
+    وجعل أيامكم فرح وسعادة ✨
+  </p>
+</div>
+
+<!-- الابتهالات -->
+<audio id="eidAudio" preload="auto" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// تشغيل الابتهالات بعد أول نقرة
+const audio = document.getElementById("eidAudio");
+audio.volume = 0.5;
+document.body.addEventListener("click", ()=>{
+  audio.play().catch(()=>{console.log("تم منع الصوت من المتصفح");});
+},{ once: true });
+
+// فوانيس صغيرة ونجوم متحركة
+const canvas = document.getElementById("lanterns");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const lanterns = [];
+for(let i=0;i<60;i++){
+  lanterns.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    size: Math.random()*12+8,
+    speed: Math.random()*0.3+0.1,
+    color: "rgba(255,215,0,"+ (Math.random()*0.7+0.3) +")"
+  });
+}
+
+function drawLanterns(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<lanterns.length;i++){
+    const l = lanterns[i];
+    ctx.fillStyle = l.color;
+    ctx.beginPath();
+    ctx.arc(l.x,l.y,l.size/2,0,Math.PI*2);
+    ctx.fill();
+    l.y += l.speed;
+    l.x += Math.sin(Date.now()/1000 + i) * 0.2;
+    if(l.y>canvas.height) l.y= -20;
+    if(l.x>canvas.width) l.x=0;
+    if(l.x<0) l.x=canvas.width;
+  }
+  requestAnimationFrame(drawLanterns);
+}
+drawLanterns();
+</script>
+
+</body>
+</html>
